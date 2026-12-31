@@ -9,6 +9,7 @@ const CAU_HINH = {
   mucTip: [10000, 20000, 50000, 0], // 0 = khách tự nhập số tiền
   // Video chính thức trên kênh DrakeVEVO (YouTube)
   nhac: [
+    { id: "xpVfcZ0ZcFM", ten: "God's Plan" },
     { id: "uxpDa-c-4Mc", ten: "Hotline Bling" },
     { id: "xWggTb45brM", ten: "Toosie Slide" },
     { id: "DRS_PpOrUZ4", ten: "In My Feelings" },
