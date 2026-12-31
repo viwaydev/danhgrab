@@ -1,16 +1,76 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dự án mới</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cảm ơn bạn đã đi xe</title>
+<meta name="description" content="Lời cảm ơn từ tài xế của bạn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff6b8b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Dự án mới</h1>
-    <p>Trang đã lên sóng. Nội dung sẽ được thêm sau.</p>
-  </main>
-  <script src="main.js"></script>
+<header>
+  <h1>Tới nơi rồi,<br>cảm ơn bạn nha!</h1>
+  <p id="loi-chao"></p>
+  <button id="nut-nhac" class="nhac" type="button" aria-expanded="false" aria-controls="khung-nhac">Bật Drake lên cho sang</button>
+  <div id="khung-nhac" hidden></div>
+  <svg class="canh" viewBox="0 0 400 270" role="img" aria-label="Tài xế chở khách bằng xe máy trong buổi chiều">
+    <circle cx="292" cy="92" r="58" fill="#ffd43b"/>
+    <path d="M0 176V120h38V92h44v36h30V74h22v54h40v-24h46v72z" fill="#f04e76"/>
+    <path d="M226 176v-44h34v-26h40v36h28V96h36v28h36v52z" fill="#f04e76"/>
+    <path d="M0 184q60-34 130-14t140-4 130 8v96H0z" fill="#c92c62"/>
+    <path d="M0 214q200-16 400 0v56H0z" fill="#3a0d2e"/>
+    <path class="vach" d="M-80 244H480" stroke="#ffd43b" stroke-width="5" stroke-dasharray="34 26" fill="none"/>
+    <ellipse cx="196" cy="227" rx="112" ry="6" fill="#210519"/>
+    <g class="xe">
+      <g class="banh" style="transform-origin:122px 204px"><circle cx="122" cy="204" r="22" fill="#210519"/><circle cx="122" cy="204" r="12" fill="#fff"/><path d="M122 193v22M111 204h22" stroke="#210519" stroke-width="3"/></g>
+      <g class="banh" style="transform-origin:276px 204px"><circle cx="276" cy="204" r="22" fill="#210519"/><circle cx="276" cy="204" r="12" fill="#fff"/><path d="M276 193v22M265 204h22" stroke="#210519" stroke-width="3"/></g>
+      <path d="M276 204 254 128" stroke="#210519" stroke-width="8" stroke-linecap="round"/>
+      <path d="M92 176q4-28 34-28h76q8 0 10 10l6 26h22l14-50q3-8 12-6 10 3 8 14l-14 54q-3 10-14 10H150q-2-26-28-26-18 0-26 8-6 0-4-12z" fill="#fff"/>
+      <path d="M96 174q40-12 116-2l4 12q-60-6-74 4-8-8-20-8-18 0-26 8-4-4 0-14z" fill="#e3cfe0"/>
+      <path d="M112 148q0-12 14-12h72q14 0 14 12z" fill="#3a0d2e"/>
+      <path d="M244 124h24" stroke="#210519" stroke-width="7" stroke-linecap="round"/><circle cx="271" cy="138" r="8" fill="#ffd43b"/>
+      <!-- khách -->
+      <path d="M138 138l34 10 6 34" stroke="#2f5bd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124 142q-4-50 20-52 22 0 20 52z" fill="#ffd43b"/><path d="M124 142q-3-38 10-48-2 26 4 48z" fill="#e8b41f"/>
+      <g class="tay"><path d="M142 100 120 66" stroke="#ffd43b" stroke-width="11" stroke-linecap="round"/><circle cx="117" cy="61" r="7" fill="#f2b48c"/></g>
+      <circle cx="147" cy="72" r="16" fill="#f2b48c"/><path d="M128 72q0-22 20-22t19 18l-39 6z" fill="#fff"/><path d="M155 80q5 3 8-2" stroke="#3a0d2e" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="157" cy="73" r="2" fill="#3a0d2e"/>
+      <!-- tài xế -->
+      <path d="M186 138l38 8 2 36" stroke="#3a0d2e" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M170 142q-2-56 24-56 24 2 18 56z" fill="#159a8c"/><path d="M170 142q-2-42 12-52-3 28 2 52z" fill="#0e7469"/>
+      <path d="M198 100l24 24 28-2" stroke="#159a8c" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="252" cy="122" r="7" fill="#e6a077"/>
+      <circle cx="200" cy="66" r="18" fill="#e6a077"/><path d="M178 68q-1-27 23-27 22 0 22 22l-22 1-4 10z" fill="#ffd43b"/><path d="M203 63h20v7q-10 5-20-1z" fill="#210519"/><path d="M205 77q7 4 11-3" stroke="#3a0d2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+<section class="sao">
+  <h2>Cho mình xin 5 sao nha?</h2>
+  <div id="sao" role="group" aria-label="Bấm thử số sao"></div>
+  <p id="loi-sao" aria-live="polite">Bấm thử một phát cho vui tay.</p>
+  <div class="buoc"><h3>Sao ở đây bấm cho vui, sao thật nằm trong app Grab:</h3>
+  <ol><li>Mở app Grab, vào mục Hoạt động.</li><li>Chọn chuyến vừa đi.</li><li>Chấm 5 sao nếu thấy mình chạy ổn.</li></ol></div>
+</section>
+
+<section class="tip">
+  <h2>Tip ly trà đá thì mình xỉu</h2>
+  <p>Không tip cũng không sao, bạn vẫn là khách ruột. Còn lỡ thương thì chọn một mức:</p>
+  <div id="muc" role="group" aria-label="Chọn mức tip"></div>
+  <div id="ck"></div>
+  <p class="nho">Đi chuyến không dùng tiền mặt thì bạn cũng có thể tip ngay trong app Grab, sau khi chấm 5 sao.</p>
+</section>
+</main>
+
+<footer><p>Đi đường cẩn thận, nhớ xem lại điện thoại, ví với chìa khoá nha.</p>
+<p class="nho">Trang cá nhân của tài xế, không phải trang của Grab.</p></footer>
+
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

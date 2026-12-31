@@ -1,13 +1,36 @@
-:root { color-scheme: light dark; }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-}
-main { padding: 24px; text-align: center; }
-h1 { margin: 0 0 8px; font-size: clamp(28px, 6vw, 48px); }
-p { margin: 0; opacity: 0.7; }
+:root{--hong:#ff6b8b;--muc:#3a0d2e;--vang:#ffd43b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--muc);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,11vw,52px)}h2{font-size:clamp(29px,8vw,38px)}
+p{text-wrap:balance;margin:10px auto 0;max-width:36em}
+header,section,footer{padding:32px max(20px,calc(50vw - 260px));text-align:center}
+header{background:var(--hong);padding-top:max(32px,env(safe-area-inset-top));padding-bottom:0}
+.canh{display:block;width:calc(100% + 40px);margin:12px -20px 0}
+button{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);min-height:48px;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+button:active{transform:translateY(2px)}
+.nhac{background:var(--muc);color:#fff;margin-top:18px}
+#khung-nhac iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:14px;margin-top:14px;background:var(--muc)}
+.sao{background:var(--vang)}
+#sao{display:flex;justify-content:center;gap:2px;margin-top:14px}
+#sao button{background:none;padding:4px;flex:0 1 64px}
+#sao svg{display:block;width:100%;fill:#fff;stroke:var(--muc);stroke-width:1.6;stroke-linejoin:round}
+#sao .bat svg{fill:var(--hong)}
+#loi-sao{font-weight:600;font-size:18px;min-height:0}
+.nho{font-size:14px}
+.tip{background:#fff}
+#muc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#muc button{flex:1;background:var(--vang);padding-inline:6px;font-size:18px}
+#muc [aria-pressed=true]{background:var(--muc);color:#fff}
+#ck canvas,#ck .trong{display:block;width:220px;height:220px;margin:20px auto 0}
+#ck .trong{display:grid;place-items:center;border:3px dashed var(--muc);border-radius:14px;padding:20px;font-weight:600}
+.nut{display:flex;gap:10px;margin-top:16px;align-items:center;justify-content:center}
+.nut button{flex:1;background:var(--hong)}#khung-nhac .nut button{background:#fff}#khung-nhac a{flex:1;color:var(--muc);font-weight:600;padding:12px 0}
+.buoc{background:#fff;border-radius:14px;padding:18px 20px;margin-top:12px;text-align:left}h3{font-size:16px;margin:0}ol{margin:8px 0 0;padding-left:1.3em}
+#ck .stk{font-weight:600;font-size:22px;overflow-wrap:anywhere}
+footer{color:#fff;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:no-preference){
+.xe{animation:nhun .5s ease-in-out infinite alternate}.banh{animation:quay .7s linear infinite}.vach{animation:chay .7s linear infinite}
+.tay{transform-origin:142px 100px;animation:vay .6s ease-in-out infinite alternate}
+@keyframes nhun{to{transform:translateY(-3px)}}@keyframes quay{to{transform:rotate(360deg)}}@keyframes chay{to{transform:translateX(-60px)}}@keyframes vay{to{transform:rotate(22deg)}}}
