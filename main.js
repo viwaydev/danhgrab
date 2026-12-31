@@ -30,27 +30,44 @@ function bocDau() { // bấm vào xe là bốc đầu
 }
 $("canh").onclick = bocDau;
 
-// Nhạc: chỉ tải trình phát chính thức khi khách bấm (trình duyệt chặn tự phát có tiếng)
-let bai = 0;
-function phat() {
-  const b = C.nhac[bai], k = $("khung-nhac"), f = the("iframe"), hang = the("div", "", "nut");
-  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.id)}?autoplay=1&playsinline=1&rel=0&start=${b.tu || 0}`;
-  f.title = "Drake - " + b.ten; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
-  const doi = the("button", T.doiBai), mo = the("a", T.moYT);
-  doi.type = "button"; doi.onclick = () => { bai = (bai + 1) % C.nhac.length; phat(); k.querySelector("button").focus(); };
-  mo.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(b.id); mo.target = "_blank"; mo.rel = "noopener";
-  hang.append(doi, mo); k.replaceChildren(f, hang);
-}
+// Nhạc nền: tự phát khi mở trang; nếu trình duyệt chặn tự phát thì phát ngay ở cú chạm đầu tiên
+const am = $("nhac-nen");
+if (C.nhacNen && am.getAttribute("src") !== C.nhacNen) am.src = C.nhacNen;
+am.volume = C.amLuong ?? 0.6;
 let tuTat = false; // khách đã tự tắt nhạc thì đổi ngôn ngữ cũng không bật lại
-function nhac(mo) {
-  const k = $("khung-nhac");
-  k.hidden = !mo;
-  mo ? phat() : k.replaceChildren();
-  $("canh").classList.toggle("quay", mo);
-  $("nut-nhac").setAttribute("aria-expanded", mo);
-  $("nut-nhac").textContent = mo ? T.tatNhac : T.batNhac;
+function veNutNhac() {
+  const dangPhat = !am.paused;
+  $("canh").classList.toggle("quay", dangPhat);
+  $("nut-nhac").setAttribute("aria-pressed", dangPhat);
+  $("nut-nhac").textContent = dangPhat ? T.tatNhac : T.batNhac;
 }
-$("nut-nhac").onclick = () => { const mo = $("khung-nhac").hidden; tuTat = !mo; nhac(mo); if (mo) bocDau(); };
+am.addEventListener("play", veNutNhac);
+am.addEventListener("pause", veNutNhac);
+function goChoCham() {
+  for (const sk of ["click", "touchend", "keydown"]) document.removeEventListener(sk, phatKhiCham, true);
+}
+function phatKhiCham(ev) {
+  if (tuTat || ev.target.closest?.("#nut-nhac")) return;
+  thuPhat();
+}
+function thuPhat() {
+  if (tuTat || !C.nhacNen) return;
+  if (!am.paused) { goChoCham(); return; }
+  am.play().then(goChoCham).catch(() => {
+    for (const sk of ["click", "touchend", "keydown"]) document.addEventListener(sk, phatKhiCham, true);
+  });
+}
+$("nut-nhac").onclick = () => {
+  if (am.paused) {
+    tuTat = false;
+    am.play().then(goChoCham).catch(() => {});
+    bocDau();
+  } else {
+    tuTat = true;
+    am.pause();
+    goChoCham();
+  }
+};
 
 for (let i = 1; i <= 5; i++) {
   const b = the("button"); b.type = "button";
@@ -119,7 +136,8 @@ function doiTieng(ev) {
   $("loi-chao").textContent = T.chao.replace("{ten}", C.ten);
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
   $("buoc").replaceChildren(...T.buoc.map(x => the("li", x)));
-  nhac(!!ev && !dang && !tuTat); // cú chạm chọn ngôn ngữ cho phép phát nhạc có tiếng
+  veNutNhac();
+  if (!dang || !ev) thuPhat(); // thử phát khi mở trang; nếu bị chặn sẽ phát ở cú chạm đầu tiên (kể cả chọn ngôn ngữ)
   $("ck").className = ""; veSao(); veTip();
   if (ev) { scrollTo(0, 0); $("tieu-de").focus({ preventScroll: true }); }
 }
