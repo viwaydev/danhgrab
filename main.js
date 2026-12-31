@@ -34,21 +34,23 @@ $("canh").onclick = bocDau;
 let bai = 0;
 function phat() {
   const b = C.nhac[bai], k = $("khung-nhac"), f = the("iframe"), hang = the("div", "", "nut");
-  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.id)}?autoplay=1&playsinline=1&rel=0`;
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.id)}?autoplay=1&playsinline=1&rel=0&start=${b.tu || 0}`;
   f.title = "Drake - " + b.ten; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.referrerPolicy = "strict-origin-when-cross-origin";
   const doi = the("button", T.doiBai), mo = the("a", T.moYT);
   doi.type = "button"; doi.onclick = () => { bai = (bai + 1) % C.nhac.length; phat(); k.querySelector("button").focus(); };
   mo.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(b.id); mo.target = "_blank"; mo.rel = "noopener";
   hang.append(doi, mo); k.replaceChildren(f, hang);
 }
-$("nut-nhac").onclick = () => {
-  const k = $("khung-nhac"), mo = k.hidden;
+let tuTat = false; // khách đã tự tắt nhạc thì đổi ngôn ngữ cũng không bật lại
+function nhac(mo) {
+  const k = $("khung-nhac");
   k.hidden = !mo;
   mo ? phat() : k.replaceChildren();
-  $("canh").classList.toggle("quay", mo); if (mo) bocDau();
+  $("canh").classList.toggle("quay", mo);
   $("nut-nhac").setAttribute("aria-expanded", mo);
   $("nut-nhac").textContent = mo ? T.tatNhac : T.batNhac;
-};
+}
+$("nut-nhac").onclick = () => { const mo = $("khung-nhac").hidden; tuTat = !mo; nhac(mo); if (mo) bocDau(); };
 
 for (let i = 1; i <= 5; i++) {
   const b = the("button"); b.type = "button";
@@ -117,7 +119,7 @@ function doiTieng(ev) {
   $("loi-chao").textContent = T.chao.replace("{ten}", C.ten);
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
   $("buoc").replaceChildren(...T.buoc.map(x => the("li", x)));
-  $("khung-nhac").replaceChildren(); $("khung-nhac").hidden = true; $("canh").classList.remove("quay"); $("nut-nhac").textContent = T.batNhac; $("nut-nhac").setAttribute("aria-expanded", "false");
+  nhac(!!ev && !dang && !tuTat); // cú chạm chọn ngôn ngữ cho phép phát nhạc có tiếng
   $("ck").className = ""; veSao(); veTip();
   if (ev) { scrollTo(0, 0); $("tieu-de").focus({ preventScroll: true }); }
 }
