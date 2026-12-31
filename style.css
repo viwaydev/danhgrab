@@ -5,9 +5,9 @@ h1,h2{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;font-weight:80
 h1{font-size:clamp(38px,11vw,52px)}h2{font-size:clamp(29px,8vw,38px)}
 p{text-wrap:balance;margin:10px auto 0;max-width:36em}
 header,section,footer{padding:32px max(20px,calc(50vw - 260px));text-align:center}
-header{background:var(--hong);padding-top:max(32px,env(safe-area-inset-top));padding-bottom:0}
+header{position:relative;background:var(--hong);padding-top:max(32px,env(safe-area-inset-top));padding-bottom:0}
 .canh{display:block;width:calc(100% + 40px);margin:12px -20px 0}
-button{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--muc);min-height:48px;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+button{font:inherit;font-weight:600;line-height:1.2;color:var(--muc);min-height:48px;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
 button:active{transform:translateY(2px)}
 .nhac{background:var(--muc);color:#fff;margin-top:18px}
@@ -23,14 +23,51 @@ button:active{transform:translateY(2px)}
 #muc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 #muc button{flex:1;background:var(--vang);padding-inline:6px;font-size:18px}
 #muc [aria-pressed=true]{background:var(--muc);color:#fff}
-#ck canvas,#ck .trong{display:block;width:220px;height:220px;margin:20px auto 0}
-#ck .trong{display:grid;place-items:center;border:3px dashed var(--muc);border-radius:14px;padding:20px;font-weight:600}
+#ck canvas{display:block;width:220px;height:220px;margin:20px auto 0}
 .nut{display:flex;gap:10px;margin-top:16px;align-items:center;justify-content:center}
 .nut button{flex:1;background:var(--hong)}#khung-nhac .nut button{background:#fff}#khung-nhac a{flex:1;color:var(--muc);font-weight:600;padding:12px 0}
 .buoc{background:#fff;border-radius:14px;padding:18px 20px;margin-top:12px;text-align:left}h3{font-size:16px;margin:0}ol{margin:8px 0 0;padding-left:1.3em}
 #ck .stk{font-weight:600;font-size:22px;overflow-wrap:anywhere}
 footer{color:#fff;padding-bottom:max(32px,env(safe-area-inset-bottom))}
+h1{white-space:pre-line}h1:focus{outline:0}
+#doi-tieng{display:block;margin:-12px 0 14px auto;min-height:44px;padding:8px 16px;background:#fff}
+#tieng{display:none}
+#tieng a{display:grid;place-items:center;min-height:64px;padding:8px;border-radius:14px;background:#fff;color:var(--muc);font-size:18px;font-weight:600;text-decoration:none;touch-action:manipulation}
+#tieng a:first-child{grid-column:1/-1;background:var(--vang);font-size:22px;min-height:72px}
+#tieng a:active{transform:translateY(2px)}
+a:focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+.chon header{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.chon #tieng{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.chon .canh{margin-top:auto;padding-top:16px}
+.chon main,.chon footer,.chon #loi-chao,.chon .nhac,.chon #khung-nhac,.chon #doi-tieng{display:none}
+#ck{scroll-margin:16px}.can-app{font-weight:600;margin-top:18px}
+:lang(uk),:lang(ru){font-family:"Nunito",system-ui,sans-serif}
+:lang(ko){font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+:is(h1,h2):is(:lang(uk),:lang(ru)){font-family:"Nunito",system-ui,sans-serif;font-weight:900;font-size:clamp(30px,8.6vw,44px)}
+:is(h1,h2):lang(ko){font-family:"Jua",system-ui,"Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(30px,8.8vw,46px)}
+h2:is(:lang(uk),:lang(ru),:lang(ko)){font-size:clamp(25px,7vw,34px)}
+header{overflow:hidden}.canh{cursor:pointer;-webkit-tap-highlight-color:transparent}.khoi{opacity:0}
+.roi{position:fixed;left:0;top:0;z-index:9;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
-.xe{animation:nhun .5s ease-in-out infinite alternate}.banh{animation:quay .7s linear infinite}.vach{animation:chay .7s linear infinite}
-.tay{transform-origin:142px 100px;animation:vay .6s ease-in-out infinite alternate}
-@keyframes nhun{to{transform:translateY(-3px)}}@keyframes quay{to{transform:rotate(360deg)}}@keyframes chay{to{transform:translateX(-60px)}}@keyframes vay{to{transform:rotate(22deg)}}}
+.xe{animation:nhun .45s ease-in-out infinite alternate}.quay .xe{animation-duration:.22s}
+.banh{animation:quay .6s linear infinite}.vach{animation:chay .5s linear infinite}
+.tay{transform-origin:142px 100px;animation:vay .45s ease-in-out infinite alternate}
+.nang{transform-origin:292px 92px;animation:quay 24s linear infinite}
+.may{animation:troi 16s linear infinite}.m2{animation-duration:23s;animation-delay:-9s}
+.khoi{transform-origin:86px 206px;animation:khoi 1.2s ease-out infinite}.k2{animation-delay:.4s}.k3{animation-delay:.8s}
+.vao .di{animation:toi 1s cubic-bezier(.2,1.2,.4,1)}
+.vao h1{animation:nay .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.vao #loi-chao{animation:len .5s .15s ease-out backwards}.vao .nhac{animation:nay .5s .3s cubic-bezier(.3,1.6,.5,1) backwards}
+.vao #tieng a{animation:nay .5s calc(.15s + var(--i)*.08s) cubic-bezier(.3,1.6,.5,1) backwards}
+#sao svg{animation:lac 3s calc(var(--i)*.12s) ease-in-out infinite}
+#sao .bat svg{animation:bat .45s calc(var(--i)*.07s) cubic-bezier(.3,1.8,.5,1) backwards}
+.moi canvas{animation:nay .5s cubic-bezier(.3,1.5,.5,1)}
+button,#tieng a{transition:transform .12s}button:active,#tieng a:active{transform:scale(.94)}
+@keyframes nhun{to{transform:translateY(-4px)}}@keyframes quay{to{transform:rotate(360deg)}}@keyframes chay{to{transform:translateX(-60px)}}@keyframes vay{to{transform:rotate(26deg)}}
+@keyframes troi{from{transform:translateX(400px)}to{transform:translateX(-400px)}}
+@keyframes khoi{0%{opacity:.9;transform:scale(.4)}to{opacity:0;transform:translate(-60px,-22px) scale(1.7)}}
+@keyframes toi{from{transform:translateX(-400px)}}
+@keyframes nay{from{opacity:0;transform:scale(.6)}}@keyframes len{from{opacity:0;transform:translateY(16px)}}
+@keyframes lac{0%,84%,to{transform:none}88%{transform:rotate(-14deg) scale(1.1)}93%{transform:rotate(12deg) scale(1.1)}}
+@keyframes bat{from{transform:scale(.3) rotate(-60deg)}}
+}
