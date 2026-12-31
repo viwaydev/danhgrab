@@ -8,6 +8,6 @@ const CAU_HINH = {
   noiDung: "Tip tai xe Danh", // không dấu
   mucTip: [10000, 20000, 50000, 0], // 0 = khách tự nhập số tiền
   // File nhạc nền tự phát lặp lại khi mở trang (để cùng thư mục với index.html). amLuong từ 0 đến 1
-  nhacNen: "nhac-nen.mp3",
+  nhacNen: "nhac-nen.mp3?v=2",
   amLuong: 0.6,
 };
