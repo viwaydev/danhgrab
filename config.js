@@ -5,6 +5,7 @@ const CAU_HINH = {
   bin: "546034",       // mã BIN 6 số của ngân hàng
   soTaiKhoan: "0795528073",
   chuTaiKhoan: "NGUYỄN TRƯƠNG THÀNH DANH",
+  soDienThoai: "0795528073", // dùng cho nút gọi, Zalo, WhatsApp. Để "" thì ẩn cả phần liên hệ
   noiDung: "Tip tai xe Danh", // không dấu
   mucTip: [10000, 20000, 50000, 0], // 0 = khách tự nhập số tiền
   // File nhạc nền tự phát lặp lại khi mở trang (để cùng thư mục với index.html). amLuong từ 0 đến 1

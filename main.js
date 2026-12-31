@@ -149,6 +149,17 @@ function veTip() {
   k.append(c, hang, the("p", T.cachDung), the("p", C.soTaiKhoan, "stk"), the("p", [C.nganHang, C.chuTaiKhoan].filter(Boolean).join(", ")));
 }
 
+function veGoi() { // nút gọi, Zalo, WhatsApp cho khách chưa hài lòng
+  const so = (C.soDienThoai || "").replace(/\D/g, "").replace(/^(84|0)/, "");
+  $("lien-he").hidden = !so;
+  if (!so) return;
+  const nhom = so.replace(/(\d{3})(?=\d)/g, "$1 ").trim(), hien = L === "vi" ? "0" + nhom : "+84 " + nhom; // khách nước ngoài cần mã +84
+  const nut = (chu, link, lop) => { const a = the("a", chu, lop); a.href = link; if (!lop) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+  const goi = nut(hien, "tel:+84" + so, "so"), zalo = nut("Zalo", "https://zalo.me/0" + so), wa = nut("WhatsApp", "https://wa.me/84" + so);
+  goi.setAttribute("aria-label", T.goi + " " + hien);
+  goi.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2.5 9.4 8 7.2 10.300q2.200 4.300 6.500 6.500L16 14.600l5.500 2.800v3.300q0 1.300-1.400 1.300Q12.500 21.700 7.400 16.600T2 3.900q0-1.400 1.300-1.400z"/></svg>');
+  $("goi").replaceChildren(goi, ...(L === "vi" ? [zalo, wa] : [wa, zalo]));
+}
 const coRieng = () => L !== "en"; // tiếng Anh nhiều nước dùng nên chọn xong không hiện cờ, con tem thành trái tim
 const TIM = '<svg class="la-co" viewBox="-24 -5 72 32" aria-hidden="true"><path fill="#ffd9e6" d="M-30-20H60v60H-30z"/><path fill="#d10f58" d="M12 21Q0 13 0 6 0 0 6 0q5 0 6 5 1-5 6-5 6 0 6 6 0 7-12 15z"/></svg>';
 function coBay() { // cờ nước khách chọn bay ra giữa màn hình, phất rồi thu về nút góc trên
@@ -170,7 +181,7 @@ const nhin = new IntersectionObserver(ds => { for (const d of ds) {
   d.target.classList.toggle("nghi", !d.isIntersecting);
   if (d.isIntersecting && d.target.matches(".thu")) d.target.classList.add("hien");
 } }, { rootMargin: "60px 0px" });
-for (const x of [$("canh"), $("muc"), $("sao"), document.querySelector(".thu")]) nhin.observe(x);
+for (const x of [$("canh"), $("muc"), $("sao"), $("lien-he"), document.querySelector(".thu")]) nhin.observe(x);
 
 // Ngôn ngữ nằm ở đuôi link (#ko, #en...) nên tải lại trang vẫn giữ, nút Back quay về màn chọn
 const MA = Object.keys(NGON_NGU);
@@ -189,6 +200,7 @@ function doiTieng(ev) {
   $("doi-tieng").innerHTML = coRieng() ? CO[L] : ""; $("doi-tieng").append(the("span", T.ten)); $("doi-tieng").setAttribute("aria-label", T.doi + ": " + T.ten);
   $("loi-chao").textContent = T.chao.replace("{ten}", C.ten);
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[e.dataset.t];
+  veGoi();
   $("buoc").replaceChildren(...T.buoc.map(x => the("li", x)));
   $("thu").replaceChildren(...T.thu.map((x, i) => { const p = the("p", x); p.style.setProperty("--i", i); return p; }));
   $("ky").textContent = C.ten; $("tem").innerHTML = coRieng() ? CO[L] : TIM;

@@ -115,6 +115,15 @@ li::before{content:counter(b);flex:none;width:26px;font:800 44px/1 var(--dau);te
 .nut button:active{background:var(--son);border-color:var(--son);color:#fff}
 .stk{margin-top:16px;padding-top:14px;border-top:2px dashed var(--muc);font:800 40px/1.1 var(--dau);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 
+/* xin bỏ qua + liên hệ */
+.loi-nhan{margin-top:36px}.loi-nhan p{margin-top:14px}
+#goi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#goi a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 8px;border:3px solid var(--muc);border-radius:4px;color:var(--muc);font:800 24px/1.05 "Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;text-decoration:none}
+#goi .so{grid-column:1/-1;min-height:64px;background:var(--muc);color:#fff;font-size:clamp(27px,8.6vw,32px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.loi-nhan h2:lang(ko){font-size:clamp(25px,7.8vw,34px);overflow-wrap:anywhere}
+#goi svg{width:26px;height:26px;flex:none;transform-origin:50% 60%;animation:reo 2.6s ease-in-out infinite}
+#goi a:active{background:var(--son);border-color:var(--son);color:#fff}
+@keyframes reo{0%,60%,to{transform:none}66%,78%,90%{transform:rotate(-16deg)}72%,84%{transform:rotate(16deg)}}
 .ghi{margin-top:34px;font-weight:700}
 footer{margin-top:34px}
 .ve{margin-bottom:20px;font:800 clamp(34px,10.6vw,46px)/1.04 var(--dau);text-wrap:balance}
