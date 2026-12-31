@@ -19,5 +19,5 @@ p{margin:0}:lang(ko){font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",
 <body><main><h1>Quét đi, mình có lời muốn nói</h1><div id="ma"></div><div id="co"></div>
 <p lang="en">Scan me with your camera</p><p lang="ko">카메라로 스캔해 주세요</p><p lang="uk">Скануйте камерою</p><p lang="ru">Сканируйте камерой</p></main>
 <script src="qrcode.js?v=2"></script><script src="co.js?v=1"></script>
-<script>{const q=qrcode(0,"Q");q.addData("https://viwaydev.github.io/du-an-moi/");q.make();document.getElementById("ma").innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true});document.getElementById("co").innerHTML=["vi","en","ko","uk","ru"].map(x=>CO[x]).join("");}</script>
+<script>{const q=qrcode(0,"Q");q.addData("https://viwaydev.github.io/danhgrab/");q.make();document.getElementById("ma").innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true});document.getElementById("co").innerHTML=["vi","en","ko","uk","ru"].map(x=>CO[x]).join("");}</script>
 </body></html>
